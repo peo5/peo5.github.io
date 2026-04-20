@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import tccThumbnail from '../../assets/tcc-thumbnail.png';
+
+const projects = [
+  {
+    title: "TCC: Specialized Language Model for Loop Invariant Inference",
+    description: "Development of a specialized language model using transformer architecture to infer loop invariants from program representation in Constrained Horn Clause format.",
+    href: "/projects/tcc",
+    thumbnail: tccThumbnail.src
+  },
+];
+---
+
+<Layout title="Projects">
+  <h1>Projects</h1>
+  <div class="projects-list">
+    {projects.map(project => (
+      <ProjectCard {...project} />
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+</style>

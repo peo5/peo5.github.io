@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Pedro Ferreira">
+	<div class="landing-content">
+		<h1 class="hero-name">Pedro Ferreira</h1>
+		<p class="hero-bio"> Studying Computer Science at USP. Trying out new ideas through code.
+
+		<section class="contact-section">
+			<h2>Get in touch!</h2>
+			<div class="contact-links">
+				<a href="mailto:pedromsimoesferreira@gmail.com" class="brutalist-button">Email</a>
+				<a href="https://linkedin.com/in/pmsimoes" class="brutalist-button">LinkedIn</a>
+				<a href="https://github.com/peo5" class="brutalist-button">GitHub</a>
+			</div>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.landing-content {
+		width: 100%;
+	}
+	.hero-name {
+		font-size: 4rem;
+		margin-bottom: 2rem;
+	}
+	.hero-bio {
+		font-size: 1.25rem;
+		margin-bottom: 4rem;
+		opacity: 0.8;
+		max-width: 500px;
+	}
+	.contact-section h2 {
+		font-size: 1.5rem;
+		margin-bottom: 2rem;
+	}
+	.contact-links {
+		display: flex;
+		gap: 1.5rem;
+		flex-wrap: wrap;
+	}
+	.contact-links a {
+		display: inline-block;
+	}
+</style>

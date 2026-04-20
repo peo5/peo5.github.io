@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const posts = [
+  {
+    title: "Why Brutalist Design is Back",
+    date: "2024-03-20",
+    excerpt: "Exploring the rise of raw, honest web aesthetics in an era of polished clones.",
+    href: "#"
+  },
+  {
+    title: "Astro and the Future of Performance",
+    date: "2024-02-15",
+    excerpt: "How partial hydration and zero-JS-by-default are changing the web landscape.",
+    href: "#"
+  }
+];
+---
+
+<Layout title="Posts">
+  <div class="posts-container">
+    <h1>Posts</h1>
+    <div class="posts-list">
+      {posts.map(post => (
+        <article class="post-item">
+          <time datetime={post.date}>{post.date}</time>
+          <h2><a href={post.href}>{post.title}</a></h2>
+          <p>{post.excerpt}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .posts-container {
+    width: 100%;
+  }
+  .posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .post-item {
+    border-left: 2px solid var(--border);
+    padding-left: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .post-item:hover {
+    border-color: var(--highlight);
+  }
+  .post-item time {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .post-item h2 {
+    font-size: 2rem;
+    margin: 0.5rem 0;
+  }
+  .post-item p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+</style>

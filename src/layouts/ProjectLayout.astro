@@ -1,0 +1,121 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  projectTitle: string;
+  menuItems: { label: string; href: string }[];
+}
+
+const { title, projectTitle, menuItems } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const isActive = (href: string) => {
+  if (href === currentPath) return true;
+  if (currentPath.endsWith('/') && href === currentPath.slice(0, -1)) return true;
+  if (href.endsWith('/') && currentPath === href.slice(0, -1)) return true;
+  return false;
+};
+---
+
+<Layout title={`${projectTitle} - ${title}`}>
+  <div class="project-layout">
+    <aside class="left-menu">
+      <div class="menu-header">
+        <h3>{projectTitle}</h3>
+      </div>
+      <nav>
+        <ul>
+          {menuItems.map(item => (
+            <li>
+              <a href={item.href} class={isActive(item.href) ? 'active' : ''}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+    <article class="project-content">
+      <slot />
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .project-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 4rem;
+    min-height: calc(100vh - 120px);
+  }
+
+  .left-menu {
+    padding: 0;
+    position: sticky;
+    top: 8rem;
+    height: fit-content;
+    z-index: 10;
+  }
+
+  .menu-header {
+    margin-bottom: 2rem;
+  }
+
+  .menu-header h3 {
+    font-size: 1.25rem;
+    padding-left: 0;
+  }
+
+  .left-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .left-menu a {
+    display: block;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-left: 2px solid var(--border);
+    transition: all 0.2s ease;
+  }
+
+  .left-menu a:hover {
+    border-left-color: var(--highlight);
+  }
+
+  .left-menu a.active {
+    border-left-color: var(--text);
+  }
+
+  .project-content {
+    max-width: 800px;
+  }
+
+  .project-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 900px) {
+    .project-layout {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .left-menu {
+      position: static;
+      margin-bottom: 2rem;
+    }
+    .left-menu ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .left-menu a {
+      padding: 0.2rem 1rem;
+    }
+  }
+</style>

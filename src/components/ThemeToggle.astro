@@ -1,0 +1,17 @@
+---
+---
+<button id="theme-toggle" class="brutalist-button">
+  DARK/LIGHT
+</button>
+
+<script>
+  const handleToggleClick = () => {
+    const element = document.documentElement;
+    const isDark = element.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    element.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+  }
+
+  document.getElementById('theme-toggle')?.addEventListener('click', handleToggleClick);
+</script>

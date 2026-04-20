@@ -1,0 +1,19 @@
+# Astro
+
+node_modules
+dist
+.astro
+
+# Agents
+
+AGENTS.md
+GEMINI.md
+
+# Editor
+
+*.swp
+
+# Misc
+
+.DS_Store
+todo.md

@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import cvPath from '../assets/cv.pdf';
+---
+
+<Layout title="CV">
+	<div class="cv-container">
+		<iframe src={cvPath} class="cv-viewer"></iframe>
+	</div>
+</Layout>
+
+<style>
+	.cv-container {
+		width: 100%;
+		height: 80vh;
+		border: var(--border-width) solid var(--border);
+		overflow: hidden;
+	}
+	.cv-viewer {
+		width: 100%;
+		height: 100%;
+		border: none;
+	}
+</style>
