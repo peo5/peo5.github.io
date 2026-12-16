@@ -5,9 +5,10 @@ interface Props {
   title: string;
   projectTitle: string;
   menuItems: { label: string; href: string }[];
+  externalLinks?: { label: string; href: string }[];
 }
 
-const { title, projectTitle, menuItems } = Astro.props;
+const { title, projectTitle, menuItems, externalLinks = [] } = Astro.props;
 const currentPath = Astro.url.pathname;
 
 const isActive = (href: string) => {
@@ -35,6 +36,15 @@ const isActive = (href: string) => {
           ))}
         </ul>
       </nav>
+      {externalLinks.length > 0 && (
+        <ul class="external-links">
+          {externalLinks.map(link => (
+            <li>
+              <a href={link.href} target="_blank" rel="noopener">{link.label} ↗</a>
+            </li>
+          ))}
+        </ul>
+      )}
     </aside>
     <article class="project-content">
       <slot />
@@ -89,6 +99,24 @@ const isActive = (href: string) => {
 
   .left-menu a.active {
     border-left-color: var(--text);
+  }
+
+  .left-menu ul.external-links {
+    margin-top: 1.5rem;
+  }
+
+  .left-menu .external-links a {
+    display: inline;
+    padding: 0;
+    margin-left: 1.25rem;
+    font-weight: 400;
+    font-size: 1rem;
+    border-left: none;
+    border-bottom: 2px solid var(--highlight);
+  }
+
+  .left-menu .external-links a:hover {
+    border-bottom-color: var(--text);
   }
 
   .project-content {

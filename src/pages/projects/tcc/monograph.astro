@@ -1,0 +1,42 @@
+---
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+
+const menuItems = [
+  { label: "Overview", href: "/projects/tcc" },
+  { label: "Monograph", href: "/projects/tcc/monograph" },
+  { label: "Poster", href: "/projects/tcc/poster" },
+  { label: "Proposal", href: "/projects/tcc/proposal" }
+];
+const externalLinks = [
+  { label: "Code on GitHub", href: "https://github.com/peo5/chc-proposer" }
+];
+---
+
+<ProjectLayout title="Monograph" projectTitle="TCC Project" menuItems={menuItems} externalLinks={externalLinks}>
+  <h1>Monograph</h1>
+  <p class="pdf-link"><a href="/projects/tcc/monografia.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a></p>
+  <div class="pdf-container">
+    <iframe src="/projects/tcc/monografia.pdf" class="pdf-viewer" title="Monograph"></iframe>
+  </div>
+</ProjectLayout>
+
+<style>
+  .pdf-link {
+    margin-bottom: 1rem;
+  }
+  .pdf-link a {
+    border-bottom: 2px solid var(--highlight);
+  }
+  .pdf-container {
+    width: 100%;
+    height: 80vh;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .pdf-viewer {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+</style>

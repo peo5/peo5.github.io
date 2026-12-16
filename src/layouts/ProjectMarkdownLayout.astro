@@ -6,6 +6,7 @@ const { frontmatter } = Astro.props;
   title={frontmatter.title} 
   projectTitle={frontmatter.projectTitle} 
   menuItems={frontmatter.menuItems}
+  externalLinks={frontmatter.externalLinks}
 >
   <div class="markdown-content">
     <slot />
